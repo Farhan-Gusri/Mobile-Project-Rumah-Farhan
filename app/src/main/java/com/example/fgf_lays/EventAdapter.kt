@@ -1,11 +1,13 @@
 
 package com.example.fgf_lays
 
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
+import android.widget.Button
 import androidx.recyclerview.widget.RecyclerView
 
 class EventAdapter(
@@ -29,6 +31,9 @@ class EventAdapter(
 
         val status: TextView =
             itemView.findViewById(R.id.tvStatusEvent)
+
+        val btnQrCode: Button =
+            itemView.findViewById(R.id.btnQrCode)
     }
 
     override fun onCreateViewHolder(
@@ -66,6 +71,36 @@ class EventAdapter(
             else -> holder.status.setBackgroundColor(
                 android.graphics.Color.rgb(158, 158, 158)
             )
+        }
+
+        holder.btnQrCode.setOnClickListener {
+
+            val intent = Intent(
+                holder.itemView.context,
+                QrCodeActivity::class.java
+            )
+
+            intent.putExtra(
+                QrCodeActivity.EXTRA_EVENT_NAME,
+                event.nama
+            )
+
+            intent.putExtra(
+                QrCodeActivity.EXTRA_EVENT_DATE,
+                event.tanggal
+            )
+
+            intent.putExtra(
+                QrCodeActivity.EXTRA_EVENT_LOCATION,
+                event.lokasi
+            )
+
+            intent.putExtra(
+                QrCodeActivity.EXTRA_EVENT_STATUS,
+                event.status
+            )
+
+            holder.itemView.context.startActivity(intent)
         }
     }
 

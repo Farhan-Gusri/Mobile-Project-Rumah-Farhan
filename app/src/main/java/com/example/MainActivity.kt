@@ -1,6 +1,8 @@
+
 package com.example.fgf_lays
 
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -22,18 +24,24 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Tampilkan status teks tema pada tombol kapsul header
+        // Tampilkan status teks tema
         updateThemeButtonUI()
 
-        // Event Klik Tombol Tema Kapsul di Header
+        // Tombol ganti tema
         binding.btnToggleTheme.setOnClickListener {
             toggleDarkMode()
+        }
+
+        // Tombol Camera Capture
+        binding.btnOpenCamera.setOnClickListener {
+            startActivity(Intent(this, CameraActivity::class.java))
         }
 
         if (savedInstanceState == null) {
             loadFragment(HomeFragment())
         }
 
+        // Navigasi Bottom Navigation
         binding.bottomNavigation.setOnItemSelectedListener { item ->
             when (item.itemId) {
                 R.id.nav_home -> {
@@ -58,18 +66,30 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun applySavedTheme() {
-        val sharedPref = getSharedPreferences("user_pref", Context.MODE_PRIVATE)
+        val sharedPref = getSharedPreferences(
+            "user_pref",
+            Context.MODE_PRIVATE
+        )
+
         val isDarkMode = sharedPref.getBoolean("is_dark_mode", false)
 
         if (isDarkMode) {
-            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
+            AppCompatDelegate.setDefaultNightMode(
+                AppCompatDelegate.MODE_NIGHT_YES
+            )
         } else {
-            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
+            AppCompatDelegate.setDefaultNightMode(
+                AppCompatDelegate.MODE_NIGHT_NO
+            )
         }
     }
 
     private fun updateThemeButtonUI() {
-        val sharedPref = getSharedPreferences("user_pref", Context.MODE_PRIVATE)
+        val sharedPref = getSharedPreferences(
+            "user_pref",
+            Context.MODE_PRIVATE
+        )
+
         val isDarkMode = sharedPref.getBoolean("is_dark_mode", false)
 
         if (isDarkMode) {
@@ -80,7 +100,11 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun toggleDarkMode() {
-        val sharedPref = getSharedPreferences("user_pref", Context.MODE_PRIVATE)
+        val sharedPref = getSharedPreferences(
+            "user_pref",
+            Context.MODE_PRIVATE
+        )
+
         val currentIsDark = sharedPref.getBoolean("is_dark_mode", false)
         val newMode = !currentIsDark
 
@@ -89,10 +113,18 @@ class MainActivity : AppCompatActivity() {
         }
 
         if (newMode) {
-            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
-            Toast.makeText(this, "Mode Gelap Aktif", Toast.LENGTH_SHORT).show()
+            AppCompatDelegate.setDefaultNightMode(
+                AppCompatDelegate.MODE_NIGHT_YES
+            )
+            Toast.makeText(
+                this,
+                "Mode Gelap Aktif",
+                Toast.LENGTH_SHORT
+            ).show()
         } else {
-            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
+            AppCompatDelegate.setDefaultNightMode(
+                AppCompatDelegate.MODE_NIGHT_NO
+            )
         }
 
         recreate()

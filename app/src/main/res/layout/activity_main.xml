@@ -37,7 +37,34 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <!-- Tombol Switch Tema Berbentuk Kapsul (Sangat Jelas & Ramah Pengguna) -->
+
+            <!-- Tombol Camera Capture -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/btnOpenCamera"
+                android:layout_width="40dp"
+                android:layout_height="32dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:layout_marginEnd="8dp"
+                app:cardBackgroundColor="#33FFFFFF"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp"
+                app:layout_constraintEnd_toStartOf="@id/btnToggleTheme"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="7dp"
+                    android:src="@android:drawable/ic_menu_camera"
+                    app:tint="@android:color/white"
+                    android:contentDescription="Camera Capture" />
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Tombol Switch Tema -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/btnToggleTheme"
                 android:layout_width="wrap_content"
@@ -76,7 +103,9 @@
                         android:textColor="@android:color/white"
                         android:textSize="12sp"
                         android:textStyle="bold" />
+
                 </LinearLayout>
+
             </com.google.android.material.card.MaterialCardView>
 
         </androidx.constraintlayout.widget.ConstraintLayout>

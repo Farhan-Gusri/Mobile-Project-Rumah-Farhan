@@ -20,7 +20,7 @@
             android:layout_width="100dp"
             android:layout_height="110dp"
             android:scaleType="centerCrop"
-            android:src="@drawable/logo_lays"
+            android:src="@drawable/futsal"
             android:contentDescription="Gambar event"/>
 
         <LinearLayout
@@ -68,6 +68,17 @@
                 android:paddingVertical="5dp"
                 android:layout_marginTop="8dp"
                 android:background="#4CAF50"/>
+
+            <Button
+                android:id="@+id/btnQrCode"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:text="Lihat QR Code"
+                android:textSize="12sp"
+                android:textAllCaps="false"
+                android:layout_marginTop="10dp"
+                android:backgroundTint="#6750A4"
+                android:textColor="#FFFFFF"/>
 
         </LinearLayout>
 
